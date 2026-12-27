@@ -1,0 +1,58 @@
+.title-node-item {
+  list-style: none;
+  margin: 4px 0;
+}
+
+.title-node-content {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.title-node-content:hover {
+  background-color: #ffffff;
+  border-color: #000000;
+  transform: translateX(5px);
+}
+
+.title-node-content.has-children {
+  /* font-weight: 600; */
+}
+
+.title-node-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  color: #353332;
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.title-node-name {
+  color: #4a3f35;
+  line-height: 1.4;
+}
+
+.title-node-children {
+  margin: 4px 0 4px 24px;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid #020202;
+  padding-left: 12px;
+}
+
+.title-node-children .title-node-content {
+  background-color: #ffffff;
+}
+
+.title-node-children .title-node-content:hover {
+  background-color: #f1f2f3;
+} 

@@ -1,0 +1,356 @@
+.data-annotation {
+  padding: 24px;
+  background: #fff;
+  min-height: 100vh;
+}
+
+.data-annotation .ant-tabs-nav {
+  margin-bottom: 24px;
+}
+
+.data-annotation .ant-tabs-tab {
+  font-size: 16px;
+  padding: 12px 24px;
+}
+
+.data-annotation .ant-tabs-tab.ant-tabs-tab-active {
+  font-weight: 500;
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.manager-header h2 {
+  margin: 0;
+  color: #1890ff;
+}
+
+.search-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.search-section .ant-input-textarea {
+  margin-bottom: 16px;
+}
+
+.search-section .ant-btn {
+  margin-right: 8px;
+}
+
+.base-manager {
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.data-annotation .ant-form-item-label > label {
+  font-weight: 500;
+}
+
+.data-annotation .ant-form-item-label > label.ant-form-item-required::before {
+  color: #ff4d4f;
+}
+
+.data-annotation .control-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.data-annotation .ant-table-wrapper {
+  margin-top: 16px;
+}
+
+.data-annotation .ant-divider {
+  margin: 24px 0;
+}
+
+/* 表单样式 */
+.data-annotation .ant-form-item {
+  margin-bottom: 24px;
+}
+
+/* 按钮样式 */
+.data-annotation .ant-btn {
+  border-radius: 4px;
+}
+
+.data-annotation .ant-btn-primary {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.data-annotation .ant-btn-primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+/* 表格样式 */
+.data-annotation .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 500;
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+  .data-annotation {
+    padding: 16px;
+  }
+
+  .manager-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .manager-header h2 {
+    margin-bottom: 16px;
+  }
+
+  .data-annotation .ant-row {
+    flex-direction: column;
+  }
+
+  .data-annotation .ant-col {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+}
+
+.data-annotation .upload-section {
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.data-annotation .upload-section h5 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #1890ff;
+}
+
+.data-annotation .upload-section p {
+  margin-bottom: 16px;
+  color: #666;
+}
+
+.data-annotation .upload-section input[type="file"] {
+  padding: 8px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 2px;
+  background-color: #fafafa;
+  transition: border-color 0.3s;
+}
+
+.data-annotation .upload-section input[type="file"]:hover {
+  border-color: #1890ff;
+}
+
+.data-annotation .file-preview {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+}
+
+.data-annotation .page-form-note {
+  background-color: #fff2f0;
+  border: 1px solid #ffccc7;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.data-annotation .page-form-note p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.data-annotation .page-form-note p:last-child {
+  margin-bottom: 0;
+}
+
+/* 标题层级预览 */
+.title-hierarchy-preview {
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 16px;
+  background-color: #fafafa;
+  min-height: 100px;
+}
+
+.hierarchy-level {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.level-indicator {
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-right: 12px;
+  font-weight: 500;
+  font-size: 12px;
+  background-color: #f0f0f0;
+}
+
+.title-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.level-1 {
+  margin-left: 0;
+  background-color: #e6f7ff;
+  border-left: 4px solid #1890ff;
+}
+
+.level-2 {
+  margin-left: 20px;
+  background-color: #f6ffed;
+  border-left: 4px solid #52c41a;
+}
+
+.level-3 {
+  margin-left: 40px;
+  background-color: #fff7e6;
+  border-left: 4px solid #faad14;
+}
+
+.level-4 {
+  margin-left: 60px;
+  background-color: #fff0f6;
+  border-left: 4px solid #eb2f96;
+}
+
+.level-5 {
+  margin-left: 80px;
+  background-color: #f9f0ff;
+  border-left: 4px solid #722ed1;
+}
+
+.form-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.form-section h5 {
+  margin-bottom: 16px;
+  color: #1890ff;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.upload-section {
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+.upload-tips {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #e6f7ff;
+  border: 1px solid #91d5ff;
+  border-radius: 4px;
+}
+
+.upload-tips p {
+  margin-bottom: 8px;
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.upload-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.upload-tips li {
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.file-preview {
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.title-hierarchy-preview {
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+.hierarchy-level {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.level-indicator {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.title-name {
+  font-size: 16px;
+  color: #333;
+}
+
+.level-h1 { border-left: 4px solid #1890ff; }
+.level-h2 { border-left: 4px solid #52c41a; }
+.level-h3 { border-left: 4px solid #faad14; }
+.level-h4 { border-left: 4px solid #f5222d; }
+.level-h5 { border-left: 4px solid #722ed1; }
+
+.ant-form-item-required::before {
+  display: inline-block;
+  margin-right: 4px;
+  color: #ff4d4f;
+  font-size: 14px;
+  line-height: 1;
+  content: "*";
+}
+
+.ant-select {
+  width: 100%;
+}
+
+.ant-input {
+  width: 100%;
+}
+
+.ant-btn {
+  margin-right: 8px;
+}
+
+.ant-notification {
+  z-index: 1000;
+} 

@@ -1,0 +1,113 @@
+/* 对比阅读复选框 - 古风样式 */
+.compare-checkbox {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 16px;
+  height: 16px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: 1px solid #d4b87a;
+  border-radius: 2px;
+  background-color: #fffcf5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.compare-checkbox:checked {
+  background-color: #8b0000;
+  border-color: #8b0000;
+}
+
+.compare-checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  color: white;
+  font-size: 10px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.compare-checkbox:hover {
+  border-color: #8b0000;
+}
+
+/* 对比按钮容器 */
+.compare-button-container {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+/* 对比按钮 - 朱砂红主题 */
+.compare-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #8b0000;
+  color: #fffcf5;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(139, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+}
+
+.compare-button:hover {
+  background-color: #6b0000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+}
+
+.compare-button:active {
+  transform: translateY(0);
+}
+
+/* 提示文字 - 淡墨风格 */
+.compare-hint {
+  padding: 0.75rem 1.5rem;
+  background-color: #f0e6d2;
+  color: #8b7d6b;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(212, 184, 122, 0.2);
+  border: 1px dashed #d4b87a;
+  font-style: italic;
+}
+
+/* 异文条目选中状态 */
+.es-variant-item.selected {
+  border: 1px solid #8b0000;
+  background-color: #fff9f9;
+}
+
+.es-variant-item.selected::before {
+  background-color: #8b0000;
+  width: 6px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .compare-button-container {
+    right: 1rem;
+    bottom: 1rem;
+  }
+  
+  .compare-button,
+  .compare-hint {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .compare-checkbox {
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+}

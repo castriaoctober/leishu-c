@@ -1,0 +1,397 @@
+/* 古风搜索表单样式 - 雅致版 */
+
+/* 宣纸底色容器 */
+.es-scholar-container {
+  background-color: #f8f4e9; /* 宣纸色 */
+  border: 1px solid #d4b87a; /* 绢帛边框 */
+  border-radius: 0; /* 去除圆角 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卷轴装饰效果 */
+.es-scholar-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(to right, #d4b87a, #f0e6d2, #d4b87a);
+  opacity: 0.3;
+}
+
+/* 标签页样式 - 仿古书签 */
+.es-scholar-tabs {
+  display: flex;
+  border-bottom: 1px solid #d4b87a;
+  margin-bottom: 1.5rem;
+}
+
+.es-scholar-tab {
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+  position: relative;
+  color: #5a3e2a; /* 墨色 */
+  font-weight: normal;
+  transition: all 0.3s ease;
+}
+
+.es-scholar-tab.active {
+  color: #8b0000; /* 朱砂红 */
+  font-weight: bold;
+}
+
+.es-scholar-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #8b0000; /* 朱砂红 */
+}
+
+/* 表单内容区 */
+.es-scholar-content {
+  padding: 0.5rem;
+}
+
+/* 输入框样式 - 仿毛笔字帖 */
+.es-scholar-input {
+  width: 100%;
+  padding: 1rem;  /* 增加内边距 */
+  border: 1px solid #d4b87a;
+  background-color: #fffcf5;
+  font-family: 'Noto Serif SC', serif;
+  color: #5a3e2a;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  min-height: 42px;  /* 添加最小高度 */
+  line-height: 1.5;  /* 增加行高 */
+}
+
+.es-scholar-input:focus {
+  outline: none;
+  border-color: #8b0000;
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+/* 文本区域 */
+.es-scholar-textarea {
+  height: 120px;  /* 显著增加文本区域高度 */
+  min-height: 120px;  /* 设置最小高度 */
+  resize: vertical;
+  padding: 1rem;  /* 增加内边距 */
+  line-height: 1.6;  /* 优化行间距 */
+}
+
+/* 搜索类型按钮组 */
+.es-scholar-method-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 检索方式按钮 */
+.es-scholar-method-option {
+  padding: 0.5rem 1rem;
+  background-color: #f0e6d2;
+  border: 1px solid #d4b87a;
+  color: #5a3e2a;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.es-scholar-method-option.active {
+  background-color: #8b0000;
+  color: #fff;
+  border-color: #8b0000;
+}
+
+/* 提交按钮 - 仿印章效果 */
+.es-scholar-submit {
+  padding: 0.75rem 1.5rem;
+  background-color: #8b0000; /* 朱砂红 */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.es-scholar-submit:hover {
+  background-color: #6b0000;
+}
+
+.es-scholar-submit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
+}
+
+/* 复选框样式 */
+.es-scholar-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.es-scholar-check-input {
+  margin-right: 0.5rem;
+  accent-color: #8b0000;
+}
+
+.es-scholar-check-label {
+  color: #5a3e2a;
+  font-size: 0.9rem;
+}
+
+/* 提示文本 */
+.es-scholar-hint {
+  color: #8b7d6b;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .es-scholar-method-group {
+    flex-direction: column;
+  }
+  
+  .es-scholar-tabs {
+    flex-direction: column;
+    border-bottom: none;
+  }
+  
+  .es-scholar-tab {
+    border-bottom: 1px solid #d4b87a;
+  }
+}
+
+.search-field-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.search-field-select {
+  height: 42px;
+  padding: 0.75rem;
+  border: 1px solid #d4b87a;
+  border-radius: 0;
+  background-color: #fffcf5;
+  color: #5a3e2a;
+  font-family: 'Noto Serif SC', serif;
+  min-width: 120px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 8px;
+}
+
+.search-field-select:focus {
+  outline: none;
+  border-color: #8b0000;
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+.search-field-container .es-scholar-input {
+  flex: 1;
+  margin-bottom: 0;
+  border: 1px solid #d4b87a;
+}
+
+/* 确保下拉选项的样式也保持一致 */
+.search-field-select option {
+  padding: 8px 12px;
+  background-color: #fffcf5;
+  color: #5a3e2a;
+}
+
+/* 高级检索相关样式 */
+.advanced-search-form {
+  width: 100%;
+}
+
+.advanced-query-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+/* 美化高级检索的下拉框 */
+.advanced-operator,
+.advanced-field {
+  height: 42px;
+  padding: 0.75rem;
+  border: 1px solid #d4b87a;
+  background-color: #fffcf5;
+  color: #5a3e2a;
+  font-family: 'Noto Serif SC', serif;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a3e2a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  padding-right: 30px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.advanced-operator:hover,
+.advanced-field:hover {
+  border-color: #c0a060;
+  background-color: #fffef8;
+}
+
+.advanced-operator {
+  min-width: 80px;
+  border-radius: 4px 0 0 4px;
+}
+
+.advanced-field {
+  min-width: 100px;
+  border-radius: 0;
+  border-left: none;
+}
+
+.advanced-operator:focus,
+.advanced-field:focus {
+  border-color: #8b0000;
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+/* 美化高级检索的输入框 */
+.advanced-input {
+  flex: 1;
+  height: 42px;
+  padding: 0.75rem;
+  border: 1px solid #d4b87a;
+  border-left: none;
+  background-color: #fffcf5;
+  font-family: 'Noto Serif SC', serif;
+  color: #5a3e2a;
+  outline: none;
+  transition: all 0.3s ease;
+  border-radius: 0 4px 4px 0;
+}
+
+.advanced-input:focus {
+  border-color: #8b0000;
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+/* 美化移除条件按钮 */
+.advanced-remove {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0e6d2;
+  color: #8b0000;
+  border: 1px solid #d4b87a;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.advanced-remove:hover {
+  background-color: #8b0000;
+  color: #fff;
+  border-color: #8b0000;
+}
+
+/* 美化添加条件按钮和操作区域 */
+.advanced-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 美化添加条件按钮 */
+.advanced-add {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #f0e6d2;
+  color: #5a3e2a;
+  border: 1px dashed #d4b87a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.advanced-add:hover {
+  background-color: #e6d6b8;
+  border-color: #c0a060;
+  color: #8b0000;
+}
+
+.advanced-add:before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #d4b87a, #8b0000, #d4b87a);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.advanced-add:hover:before {
+  opacity: 1;
+}
+
+/* 高级搜索的提交按钮特殊样式 */
+.advanced-actions .es-scholar-submit {
+  background-color: #8b0000;
+  padding: 0.5rem 1.8rem;
+  position: relative;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px rgba(139, 0, 0, 0.2);
+}
+
+.advanced-actions .es-scholar-submit:hover {
+  background-color: #a00000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(139, 0, 0, 0.3);
+}
+
+/* 美化选项样式 */
+.advanced-operator option,
+.advanced-field option {
+  padding: 8px 12px;
+  background-color: #fffcf5;
+  color: #5a3e2a;
+}

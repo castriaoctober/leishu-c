@@ -1,0 +1,198 @@
+/* UserCenter.css */
+.user-center-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 60%;
+    margin: 0 auto; /* 水平居中 */
+    min-height: 600px;
+  }
+  
+  .user-center-left {
+    padding: 15px;
+    border-right: 1px solid #ccc;
+    font-family: "楷体", "STKaiti", serif; 
+    position: relative;
+  }
+  
+  .user-center-right {
+    padding: 5px;
+    border-radius: 16px;
+    border: 1px solid var(--token-line-border-card, #DEE0E3);
+    background: #FFF;
+  }
+  
+  .choose-content-center {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+/* 横向排列选择按钮 */
+.choose-content-center > div {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+  .content-button {
+    display: block;
+    width: 90px;
+    min-width: 30px;
+    max-width: 120px;
+    cursor: pointer;
+    font-family: "楷体", "STKaiti", serif;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    padding: 6px 0;
+    border:1px solid transparent;
+    transition: background 0.2s, color 0.2s;
+    background-color: #f8f9fa;
+}
+  .content-button.active {
+    border-bottom:2px solid #A64021;
+    background-color: #f8f9fa;
+    color: #000000;
+  }
+  
+  .content-display {
+    margin-top: 20px;
+    max-height: 600px;
+    min-height:600px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+  
+  .pagination {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .pagination button {
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .pagination button.active {
+    color: #fff;
+  }
+  
+  .card-box.hover {
+    border:1px solid #A64021;
+  }
+ 
+  .card-box h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  .card-box p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+  }
+  
+
+
+/* 后面补充的一段CSS，为了适配删除按钮 */
+/* 删除按钮样式 */
+.delete-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #A64021;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 1;
+}
+
+.delete-button:hover {
+  background-color: #8e3014;
+}
+
+/* 调整card-box为相对定位，以便绝对定位的删除按钮可以相对于它定位 */
+.card-box {
+  position: relative;
+  /* 其他原有样式保持不变 */
+}
+
+/* 调整card-header样式，确保标题和删除按钮布局合理 */
+.card-header {
+  position: relative;
+  padding-right: 40px; /* 为删除按钮留出空间 */
+}
+
+/* 添加以下样式规则 */
+.content-info {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+}
+
+.page-info {
+  font-size: 13px;
+  color: #888;
+  margin: 5px 0;
+}
+
+.selection-data {
+  font-size: 12.5px;
+  color: #777;
+  margin: 5px 0;
+  background-color: #f8f8f8;
+  padding: 5px;
+  border-radius: 3px;
+}
+
+.note {
+  font-size: 12.5px;
+  color: #555;
+  margin: 5px 0;
+  padding: 5px;
+  border-left: 3px solid #ddd;
+}
+
+
+.logout-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 6px;
+  border: 0px solid var(--color-button_light-border-default, rgba(0, 0, 0, 0.00));
+  background: var(--color-button_light-bg-default, rgba(46, 50, 56, 0.05));
+  padding:10px;
+}
+
+
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin:5px;
+}
+.card-box {
+  width: 32%;
+  min-width: 240px; 
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 10px 5px;
+  transition: transform 0.2s ease;
+  text-align: left;
+}
+
+.bookmark-list .card-box {
+  width: 100%;
+  min-width: 0;
+}

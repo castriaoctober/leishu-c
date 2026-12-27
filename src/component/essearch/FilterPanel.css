@@ -1,0 +1,187 @@
+/* 古风过滤面板样式 - 雅致版 */
+
+/* 主容器 */
+.es-filter-container {
+  background-color: #f8f4e9; /* 宣纸色 */
+  border: 1px solid #d4b87a; /* 绢帛边框 */
+  margin: 0;
+  padding: 0;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* 标题区域 */
+.es-filter-header {
+  background-color: #f0e6d2;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #d4b87a;
+  font-weight: bold;
+  color: #5a3e2a; /* 墨色 */
+  font-size: 1.1rem;
+  position: relative;
+}
+
+.es-filter-header:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #8b0000, transparent);
+  opacity: 0.3;
+}
+
+/* 内容区域 */
+.es-filter-content {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1.2rem 1.5rem;
+}
+
+/* 表单组 */
+.es-filter-group, .form-group {
+  margin-bottom: 0.75rem;
+}
+
+/* 标签样式 */
+.es-filter-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #5a3e2a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* 输入控件 */
+.es-filter-control {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d4b87a;
+  background-color: #fffcf5;
+  color: #5a3e2a;
+  font-family: 'Noto Serif SC', serif;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.es-filter-control:focus {
+  outline: none;
+  border-color: #8b0000; /* 朱砂红 */
+  box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.1);
+}
+
+/* 下拉选择框 */
+.es-filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a3e2a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.es-filter-select:hover {
+  border-color: #c0a060;
+}
+
+/* 操作按钮区域 */
+.es-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #d4b87a;
+  grid-column: 1 / -1; /* 让按钮区域横跨两列 */
+}
+
+/* 按钮图标 */
+.filter-action-icon {
+  margin-right: 4px;
+  font-weight: bold;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.es-filter-action:hover .filter-action-icon {
+  transform: rotate(15deg);
+}
+
+/* 按钮基础样式 */
+.es-filter-action {
+  padding: 0.5rem 1rem;
+  border: 1px solid;
+  border-radius: 4px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* 清除按钮 */
+.es-filter-reset {
+  background-color: transparent;
+  border-color: #d4b87a;
+  color: #5a3e2a;
+}
+
+.es-filter-reset:hover {
+  background-color: #f0e6d2;
+}
+
+/* 重新索引按钮 */
+.es-filter-reindex {
+  background-color: #fffcf5;
+  border-color: #8b0000;
+  color: #8b0000;
+  font-weight: bold;
+}
+
+.es-filter-reindex:hover {
+  background-color: #8b0000;
+  color: white;
+}
+
+/* 数据库信息按钮 */
+.es-filter-dbinfo {
+  background-color: #fffcf5;
+  border-color: #5a3e2a;
+  color: #5a3e2a;
+}
+
+.es-filter-dbinfo:hover {
+  background-color: #5a3e2a;
+  color: white;
+}
+
+.es-time-input-group {
+  max-width: 200px; /* 控制最大宽度 */
+}
+
+.es-time-input {
+  width: 100%;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .es-filter-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .es-filter-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .es-filter-action {
+    width: 100%;
+  }
+}

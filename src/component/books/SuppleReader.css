@@ -1,0 +1,243 @@
+/* 基本外框 */
+.read-frame{
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width:100%;
+  height:100%;
+}
+
+.read-top{
+  display: flex;
+  height: 5%;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.supple-read-container {
+  display: flex;
+  height: 95%;
+  background-color: #f5f3f0;
+  box-sizing: border-box;
+}
+
+/* 顶部导航栏 */
+.left-group{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.read-top {
+  display: flex;
+  justify-content: space-between; /* 左右两端对齐 */
+  align-items: center; /* 垂直居中 */
+  padding: 10px 20px; /* 上下10px，左右20px的内边距 */
+  background-color: #fff; /* 背景色（可选） */
+  border-bottom: 1px solid #eee; /* 底部边框（可选） */
+}
+
+.read-top-return {
+  display: flex;
+  align-items: center; 
+  gap: 8px; 
+  color: #2B2F36; 
+  text-decoration: none; 
+  font-size: 16px; 
+  transition: opacity 0.2s; 
+  padding-right: 8px;
+  border-right: 3px solid rgb(176, 166, 166);
+}
+
+.read-top-return:hover {
+  opacity: 0.8; 
+}
+
+.read-top-return svg {
+  flex-shrink: 0; 
+}
+
+.read-top-user {
+  /* 默认靠右 */
+}
+
+/* 左侧边栏 */
+.supple-read-sidebar,.read-sidebar {
+  width: 17%;
+  background-color: #f5f3f0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  max-height: calc(100vh - 40px);
+}
+
+.supple-read-sidebar h3,.read-sidebar h3 {
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin: 10px ;
+  text-align: left;
+}
+
+.supple-read-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "PingFang SC";
+}
+
+.supple-read-item {
+  padding: 10px 15px;
+  margin: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #555;
+}
+
+.supple-read-item:hover {
+  background-color: #f0f0f0;
+}
+
+.supple-read-active {
+  background-color: #e7e5e3;
+  color: #000000;
+  font-weight: 500;
+}
+
+/* 主要阅读区 */
+.supple-read-content-section {
+  width: 83%;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f3f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.read-crumb{
+  height:5%;
+  padding:8px;
+  box-shadow:2px rgba(0, 0, 0, 0.1);
+}
+
+.mid-main-book {
+  /* 保证有明确高度，撑满父容器 */
+  height: 89%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  border-radius: 16px;
+  /* 新增，允许子元素自适应高度 */
+  box-sizing: border-box;
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+.supple-read-content-box {
+  width: 50%;
+  max-width: 100%;
+  /* 让高度继承自父容器，或设置为固定/百分比高度 */
+  height: 80%; /* 你可以根据实际需求调整百分比 */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden; /* 防止内容溢出 */
+  margin-top:20px;
+}
+
+@media (max-width: 900px) {
+  .supple-read-content-box {
+    width: 90%;
+    min-width: 0;
+    padding: 0 8px;
+    height: 80%; /* 保持一致 */
+  }
+}
+
+.supple-read-content-text {
+  width: 100%;
+  height: 100%; /* 填满父容器 */
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-y: auto; /* 内容多时滚动 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "PingFang SC";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 28px;
+  /* 隐藏滚动条样式可保留 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.supple-read-content-text::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .supple-read-content-text {
+    font-size: 14px;
+    padding: 0 2px;
+  }
+}
+
+.supple-read-text-item {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+
+/* 分页部分 */
+.supple-read-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.supple-read-page-btn {
+  padding:5px 12px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.supple-read-page-btn:hover:not(:disabled) {
+  background-color: #f0f0f0;
+}
+
+.supple-read-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.supple-read-page-btn.supple-read-active {
+  background-color: white;
+  color: black;
+  border-color: black;
+}
+
+/* 错误用显示 */
+.supple-read-loading,
+.supple-read-error,
+.supple-read-no-content {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+.supple-read-error {
+  color: #d32f2f;
+}

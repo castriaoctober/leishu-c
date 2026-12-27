@@ -1,0 +1,334 @@
+/* 总体样式 */
+
+.book-resource-container{
+    display: flex;
+    height: 93%;
+    width: 75%;
+    font-family: "PingFang SC";    
+    color: #333;
+    padding: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.filter-sidebar{
+  width:25%;
+  padding: 24px;
+  margin:16px 10px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1px solid #D4D6D9;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 和 Edge */
+}
+
+.filter-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.books-display{
+  width:75%;
+  margin:16px 10px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #D4D6D9;
+}
+
+/* 左侧分类栏 */
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-title{
+  margin: 0;
+  font-family: "Alibaba Sans TC";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* 重置按钮样式 */
+.reset-btn {
+  color: #ac4d30;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  border-radius: 6px;
+  border: 0px solid var(--color-button_light-border-default, rgba(0, 0, 0, 0.00));
+  background: var(--color-button_light-bg-default, rgba(46, 50, 56, 0.05));
+}
+
+.reset-btn:hover {
+  background-color: #bec1c5;
+  color: #ac4d30;
+}
+
+/* 筛选部分样式 */
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-section-title {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--token-text-caption, var(--token-text-caption, #646A73));
+  font-family: "Alibaba Sans TC";
+  text-align: left;
+}
+
+/* 朝代radio组样式 */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  height: 40%;
+  overflow-y: auto;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  width: 40%;
+  margin-bottom: 8px;
+  cursor: pointer;
+  color: var(--token-text-title, var(--token-text-title, #1F2329));
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.radio-custom {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #bbb;
+  border-radius: 50%;
+  margin-right: 8px;
+  position: relative;
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+  border: 6px solid #A64021;
+  background: #e3e9f3;
+}
+
+.radio-label input[type="radio"]:checked ~ span:not(.category-radio-custom) {
+  color: #A64021; 
+}
+
+/* 类书分类树样式 */
+.category-radio-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 60%;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+.category-radio-node {
+  margin-bottom: 2px;
+}
+.category-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.category-radio-arrow {
+  display: inline-block;
+  margin-right: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #c8c8c9;
+  border-right: none;
+  transform: none;
+}
+
+.category-radio-arrow.expanded {
+  /* 展开状态 - 向下的三角形 */
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid #c8c8c9;
+  border-bottom: none;
+  transform: none;
+}
+
+.category-radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 0px 1px ;
+  transition: color 0.18s, background 0.18s;
+  border-radius: 6px;
+  color: var(--token-text-title, var(--token-text-title, #1F2329));
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.category-radio-label input[type="radio"] {
+  display: none;
+}
+.category-radio-custom {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #bbb;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #fff;
+  position: relative;
+  transition: border 0.18s;
+  flex-shrink: 0;
+}
+.category-radio-label input[type="radio"]:checked + .category-radio-custom {
+  border: 6px solid #A64021;
+  background: #e3e9f3;
+}
+.category-radio-label input[type="radio"]:focus + .category-radio-custom {
+  box-shadow: 0 0 0 2px #A64021;
+}
+.category-radio-label input[type="radio"]:checked ~ span:not(.category-radio-custom) {
+  color: #A64021; 
+}
+
+
+/* 层级缩进 */
+.category-radio-node.level1 { margin-left: 0; }
+.category-radio-node.level2 { margin-left: 18px; }
+.category-radio-node.level3 { margin-left: 36px; }
+
+.category-radio-children {
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .category-radio-node.level2 { margin-left: 10px; }
+  .category-radio-node.level3 { margin-left: 20px; }
+}
+
+
+
+
+
+
+/* 右侧书籍栏 */
+.books-display {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+
+/* 书籍展示部分 */
+.books-section {
+  height: 50%;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.books-section h3 {
+    color: #4a3f35;
+    padding-left:12px;
+    margin-top: 0;
+    text-align: left;
+    font-size: 1.3rem;
+    border-left:4px solid #b96a52;
+    margin-left:15px;
+}
+
+/* 分页按钮样式 */
+.book-resource-pagination {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-block;
+}
+
+.book-resource-pagination button {
+  background: none;
+  border: 1px solid #ddd;
+  padding: 5px 10px;
+  margin-left: 5px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.book-resource-pagination button.active {
+  background-color: #ffffff;
+  color: #A64021;
+  border-color: #ffffff;
+  border: 1px solid #ddd;
+}
+
+
+/* 书籍网格布局 */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 15px;
+  height: calc(100% - 40px);
+  overflow-y: auto;
+  margin:12px 10px 0px 15px;
+}
+
+.book-card {
+  padding: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  border: 1px solid #D4D6D9;
+  background: var(--token-bg-content-base, #F8F9FA);
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card a {
+  display: flex; 
+  flex-direction: column;
+  gap: 8px; 
+  color: #000000;
+  text-decoration: none;
+}
+
+.book-card a:hover {
+  color: #A64021; 
+  text-decoration: none;
+}
+
+.book-title {
+  margin: 0; 
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 22px; 
+  align-self: flex-start;
+}
+
+.book-meta {
+  color: #666;
+  font-size: 12px;
+  margin: 0; 
+  align-self: flex-start;
+  padding:0px 0px 0px 10px;
+}
+
+
+
+
+

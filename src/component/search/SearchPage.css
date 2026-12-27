@@ -1,0 +1,382 @@
+/*这两个CSS都是控制网页全屏用的，不要改*/
+html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+  
+.search-page{
+display: flex;
+height: 100%;
+/* background-color: #f5f5f5;该选项控制设置背景色，但采用毛玻璃效果的话没必要 */
+}
+
+
+/* =======================分区域========================= */
+  /* 左侧部分 */
+.left-section-container {
+flex: 0.3; 
+display: flex;
+flex-direction: column;
+gap: 3px; /* 组件之间的间隙 */
+padding: 10px; /* 内边距 */
+}
+
+/* 右侧部分 */
+.right-section-container {
+flex: 0.7;
+background-color: rgba(255, 255, 255, 0.8);
+backdrop-filter: blur(10px); 
+border-radius: 4px; 
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+padding: 0px 0px 20px 0px; /* 内边距 */
+margin: 5px; /* 间隙 */
+}
+
+/* 检索功能选择组件 */
+.radio-selector-container {
+flex: 0.4; 
+background-color: rgba(255, 255, 255, 0.8); 
+backdrop-filter: blur(10px);
+border-radius: 4px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 阴影 */
+padding: 20px; /* 内边距 */
+}
+
+
+/* 分面选择组件 */
+.faceted-search-container {
+flex: 0.6; 
+background-color: rgba(255, 255, 255, 0.8); 
+backdrop-filter: blur(10px); 
+border-radius: 4px; /* 圆角 */
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 阴影 */
+padding: 20px; /* 内边距 */
+}
+  
+/* 检索结果组件：没什么用处的div和CSS,本来是right-section下面一层的 */
+/* .search-result-container {
+*  height: 100%;
+* background-color: rgba(255, 255, 255, 0.8); 
+* backdrop-filter: blur(10px); 
+* border-radius: 10px; 
+* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+} 
+*/
+
+/*====================各个小组件CSS=====================*/
+/* From Uiverse.io by Pradeepsaranbishnoi */ 
+/* 选择框 */
+.selector-container form {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.selector-container label {
+  display: flex;
+  cursor: pointer;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.375em;
+}
+
+.selector-container label input {
+  position: absolute;
+  left: -9999px;
+}
+
+.selector-container label input:checked + span {
+  background-color: #8b7355;
+  color: white;
+}
+
+.selector-container label input:checked + span:before {
+  box-shadow: inset 0 0 0 0.4375em #6b5a4a;
+}
+
+.selector-container label span {
+  display: flex;
+  align-items: center;
+  padding: 0.375em 0.75em 0.375em 0.375em;
+  border-radius: 99em;
+  transition: 0.25s ease;
+  color: #8b7355;
+}
+
+.selector-container label span:hover {
+  background-color: #f5e6d3;
+}
+
+.selector-container label span:before {
+  display: flex;
+  flex-shrink: 0;
+  content: "";
+  background-color: #fff;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  margin-right: 0.375em;
+  transition: 0.25s ease;
+  box-shadow: inset 0 0 0 0.125em #8b7355;
+}
+
+
+/* 搜索容器 */
+/* 检索框 */
+.search-container {
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding:40px 10px 0px 5px;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding: 5px;
+  transition: .2s linear;
+  border: 2.5px solid #8b7355;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.search-input:focus {
+  outline: none;
+  border: 0.5px solid #8b7355;
+  box-shadow: -5px -5px 0px #6b5a4a;
+}
+
+.search-container input::placeholder {
+  color: #8b7355;
+  opacity: 0.8;
+}
+
+/* 检索按钮 */
+/* From Uiverse.io by mobinkakei */ 
+.btn {
+  width: 100px;
+  height: 35px;
+  background: linear-gradient(to top, #6b5a4a, #8b7355, #a68a7a);
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  margin:20px;
+  font-family: "楷体", "STKaiti", serif;
+}
+
+.btn span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: top 0.5s;
+}
+
+.btn-text-one {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.btn-text-two {
+  position: absolute;
+  width: 100%;
+  top: 150%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.btn:hover .btn-text-one {
+  top: -100%;
+}
+
+.btn:hover .btn-text-two {
+  top: 50%;
+}
+
+
+/* 加载中和错误提示 */
+.search-container p {
+  margin: 0;
+  font-size: 14px;
+  color: #8b7355;
+  font-family: "楷体", "STKaiti", serif;
+}
+.search-container p[style*="color: red"] {
+  color: #26667b !important;
+}
+
+
+/*结果呈现CSS*/
+/* 卡片样式 */
+.card-box {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 10px 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.card-box.hover {
+  transform: translateY(-5px);
+}
+
+.card-box h4 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #333;
+}
+
+.card-box p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Toggle 框样式 */
+.toggle-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #8b7355; /* 古风棕色 */
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* 分页组件样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pagination button {
+  background-color: #ffffff; /* 古风米黄色 */
+  border: 1px solid #8b7355; /* 古风棕色 */
+  color: #222c36; /* 古风深棕色 */
+  padding: 5px 10px;
+  margin: 0 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pagination button.active {
+  background-color: #222c36; /* 古风棕色 */
+  color: white;
+}
+
+.pagination button:hover {
+  background-color: #222c36;
+  color:white; /* 深棕色悬停效果 */
+}
+
+/* 对比阅读组件样式 */
+.compare-reading {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #8b7355; /* 古风棕色 */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-info {
+  color: #666;
+  font-size: 0.9em;
+  margin-right: 8px;
+}
+
+.more-results {
+  color: #888;
+  font-size: 0.85em;
+  font-style: italic;
+  margin-top: 8px;
+  padding-left: 4px;
+  border-left: 3px solid #ddd;
+}
+
+/*============= 响应式布局============ */
+@media (max-width: 768px) {
+.search-page {
+    flex-direction: column; /* 在小屏幕上改为垂直布局 */
+}
+
+.left-section-container,
+.right-section-container {
+    flex: 1; /* 在小屏幕上占据全部宽度 */
+}
+
+.left-section-container {
+    gap: 5px; /* 缩小间隙 */
+    padding: 5px; /* 缩小内边距 */
+}
+
+.radio-selector-container,
+.faceted-search-container {
+    flex: 1; /* 在小屏幕上占据全部高度 */
+}
+}
+
+.highlight {
+  background-color: #fff3cd;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: #856404;
+  font-weight: 500;
+  box-shadow: 0 0 0 1px rgba(133, 100, 4, 0.1);
+}

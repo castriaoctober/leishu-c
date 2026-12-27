@@ -1,0 +1,693 @@
+/* 全局样式 */
+body html {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  height:100%;
+}
+
+/* App 容器 */
+.App {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header 样式 */
+.header-content {
+  font-family: "楷体", "KaiTi", serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  opacity: 1;
+}
+
+.header-content a {
+  color:  rgba(0, 0, 0, 0.9);
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 24px;
+  font-weight: bold;
+  transition: all 0.6s ease;
+}
+
+.header-content a:hover {
+  transform: scale(1.2); 
+  color:#69491f;
+
+}
+
+/* 导航栏搜索框样式 */
+.header-content .search-bar {
+  display:flex;
+  margin: 0 20px;
+  max-width: 200px;
+}
+
+.header-content .search-bar input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* MainPage 样式 */
+.main-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-image: url('./assets/userBackground.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(2px); 
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+}
+
+
+/* 添加一个包装容器来防止内容被模糊 */
+.main-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* 卡片样式：知识集萃处类书藏古今 */
+.card {
+  text-align: center;
+  width: 100%;
+}
+
+.card p {
+  color: #66230A;
+  text-align: center;
+  -webkit-text-stroke-width: 0.1px;
+  -webkit-text-stroke-color: #862E0F;
+  font-family: Huiwen-mincho;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 40px; /* 111.111% */
+  letter-spacing: 3.6px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/*前往高级检索*/
+.go-to-search-page{
+  margin: 20px;
+  font-family: "楷体", "KaiTi", serif;
+  color:#a37e4e;
+  text-decoration: underline;
+}
+
+.go-to-search-page a{
+  color:#a37e4e;
+  font-size:18px;
+}
+
+/* 首页搜索框样式 */
+.main-content .search-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.main-content .search-container .input-container {
+  width: 80%;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 首页检索框样式 */
+.input-container {
+  width: 300px;
+  position: relative;
+}
+
+.icon {
+  position: absolute;
+  right: 10px;
+  top: calc(50% + 5px);
+  transform: translateY(calc(-50% - 5px));
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  transition: .2s linear;
+  border: 2.5px solid #a37e4e;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.input:focus {
+  outline: none;
+  border: 0.5px solid #a37e4e;
+  box-shadow: -5px -5px 0px #8c6027;
+}
+
+.input-container:hover > .icon {
+  animation: anim 1s linear infinite;
+}
+
+@keyframes anim {
+  0%,
+  100% {
+    transform: translateY(calc(-50% - 5px)) scale(1);
+  }
+
+  50% {
+    transform: translateY(calc(-50% - 5px)) scale(1.1);
+  }
+}
+
+/* 新的首页搜索组件样式 */
+.homepage-search-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0px 0px 20px 0px;
+}
+
+/* 标签页样式 */
+.homepage-search-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.homepage-search-tab {
+  display: flex;
+  padding: var(--spacing-tabs_bar_line_tab-paddingTop, 16px) var(--spacing-tabs_bar_line_tab-paddingRight, 4px) var(--spacing-tabs_bar_line_tab-paddingBottom, 14px) var(--spacing-tabs_bar_line_tab-paddingLeft, 4px);
+  align-items: center;
+  cursor: pointer;
+  color: var(--token-text-title, var(--token-text-title, #1F2329));
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  transition: all 0.3s ease;
+  margin: 0 10px;
+  background: rgba(0, 0, 0, 0.00);
+}
+
+.homepage-search-tab.active {
+  border-bottom: 2px solid #A64021;
+  background: rgba(0, 0, 0, 0.00);
+}
+
+/* 搜索输入容器 */
+.homepage-search-input-container {
+  display: flex;
+  padding: 12px 12px 12px 24px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid #D4D6D9;
+  background: var(--token-bg-body, #FFF);
+  box-shadow: 0px 22px 50px 0px rgba(5, 12, 90, 0.03);
+  min-width: 600px;
+  width: 80%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 范围选择下拉框 */
+.homepage-search-select {
+  color: var(--token-text-title, #1F2329);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+/* 搜索输入框 */
+.homepage-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1F2329;
+  background: transparent;
+  margin: 0 12px;
+}
+
+.homepage-search-input::placeholder {
+  color: #8B949E;
+}
+
+/* 搜索按钮 */
+.homepage-search-button {
+  display: flex;
+  padding: 8px var(--spacing-button_default-paddingRight, 12px) 8px var(--spacing-button_default-paddingLeft, 12px);
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 0px solid var(--color-button_primary-border-default, rgba(0, 0, 0, 0.00));
+  background: #A64021;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.homepage-search-button:hover {
+  background: #8B3518;
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .header-content a {
+    margin: 10px 0;
+  }
+
+  .header-content .search-bar {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .homepage-search-tabs {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .homepage-search-tab {
+    margin: 0 5px;
+    font-size: 12px;
+  }
+
+  .homepage-search-input-container {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .homepage-search-select,
+  .homepage-search-input {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* 异文检索样式 */
+.homepage-search-variant-container {
+  display: flex;
+  height: 128px;
+  padding: 12px 12px 12px 24px;
+  align-items: flex-start;
+  gap: 16px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid #D4D6D9;
+  background: var(--token-bg-body, #FFF);
+  box-shadow: 0px 22px 50px 0px rgba(5, 12, 90, 0.03);
+}
+
+.homepage-search-variant-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1F2329;
+  background: transparent;
+  resize: none;
+  font-family: "PingFang SC";
+  line-height: 22px;
+}
+
+.homepage-search-variant-input::placeholder {
+  color: var(--token-text-placeholder, #8F959E);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+/* 语义检索样式 */
+.homepage-search-milvus-container {
+  display: flex;
+  height: 128px;
+  padding: 12px 12px 12px 24px;
+  align-items: flex-start;
+  gap: 16px;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1px solid #D4D6D9;
+  background: var(--token-bg-body, #FFF);
+  box-shadow: 0px 22px 50px 0px rgba(5, 12, 90, 0.03);
+}
+
+.homepage-search-milvus-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1F2329;
+  background: transparent;
+  resize: none;
+  font-family: "PingFang SC";
+  line-height: 22px;
+}
+
+.homepage-search-milvus-input::placeholder {
+  color: var(--token-text-placeholder, #8F959E);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+/* 高级检索样式 */
+.homepage-search-advanced-container {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #D4D6D9;
+  background: var(--token-bg-body, #FFF);
+  box-shadow: 0px 22px 50px 0px rgba(5, 12, 90, 0.03);
+}
+
+.homepage-search-advanced-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.homepage-search-advanced-row.first-row {
+  margin-left: 108px; /* AND/OR选择器的宽度 + gap */
+}
+
+.homepage-search-advanced-select {
+  display: flex;
+  width: 148px;
+  height: var(--height-select_default, 32px);
+  padding: 1px 8px;
+  align-items: center;
+  border-radius: 6px 0px 0px 6px;
+  border-right: 1px solid rgba(0, 0, 0, 0.10);
+  background: var(--color-select-bg-default, rgba(46, 50, 56, 0.05));
+  border: none;
+  outline: none;
+  color: var(--token-text-title, #1F2329);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.homepage-search-advanced-input {
+  display: flex;
+  height: var(--height-select_default, 32px);
+  padding: 1px 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  border-radius: 0px 6px 6px 0px;
+  border: 1px solid rgba(0, 0, 0, 0.00);
+  background: var(--color-input_default-bg-default, rgba(46, 50, 56, 0.05));
+  outline: none;
+  font-family: "PingFang SC";
+  font-size: 14px;
+}
+
+.homepage-search-advanced-operator {
+  display: flex;
+  width: 100px;
+  height: var(--height-select_default, 32px);
+  padding: 1px 8px;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid var(--token-line-border-card, #DEE0E3);
+  background: var(--color-select-bg-default, rgba(46, 50, 56, 0.05));
+  outline: none;
+  color: var(--token-text-title, #1F2329);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.homepage-search-advanced-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.homepage-search-add-condition {
+  display: flex;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 0px solid rgba(0, 0, 0, 0.00);
+  background: var(--color-button_light-bg-default, rgba(46, 50, 56, 0.05));
+  color: var(--Main-Red, #A64021);
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.homepage-search-reset-condition {
+  display: flex;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 0px solid rgba(0, 0, 0, 0.00);
+  background: var(--color-button_light-bg-default, rgba(46, 50, 56, 0.05));
+  color: var(--color-button_tertiary_solid-text-default, rgba(28, 31, 35, 0.80));
+  font-family: "PingFang SC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.homepage-search-advanced-submit {
+  display: flex;
+  padding: 8px 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 0px solid rgba(0, 0, 0, 0.00);
+  background: #A64021;
+  color: var(--color-button_primary-text-default, #FFF);
+  font-family: "Alibaba Sans TC";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.homepage-search-remove-condition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.homepage-search-remove-condition:hover {
+  color: #ff4d4f;
+}
+
+.homepage-search-remove-condition svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+
+.logo-container{
+  color: #592512;
+  font-family: Huiwen-mincho;
+}
+.logo-img {
+  height:20px; 
+  width:auto;
+  margin:0px 10px;
+  padding:4px 0px 0px 0px;
+}
+.main-link-container{
+  margin:0px 100px 0px 0px;
+}
+.main-link-container a{
+  font-family: "Alibaba Sans TC";
+  color: var(--sds-color-text-default-default);
+  font-size: var(--sds-typography-body-size-medium);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 140%; 
+  margin:0px 30px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.main-link-container a:active,
+.main-link-container a.active { 
+  border-color: #b57d51; 
+  background-color: #e6d8cd; 
+}
+
+.help-and-user{
+  display:flex;
+  flex-direction:row;
+}
+
+
+.book-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px auto 0 auto;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 260px;
+  position: relative;
+}
+
+.carousel-btn {
+  background: #fff;
+  border: 1.5px solid white;
+  color: rgb(113, 111, 111);
+  font-size: 32px;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+  z-index: 2;
+}
+.carousel-btn:hover {
+  background: #a37e4e;
+  color: #fff;
+}
+.carousel-btn.left {
+  margin-right: 30px;
+}
+.carousel-btn.right {
+  margin-left: 30px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.carousel-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 10px 12px 10px;
+  transition: transform 0.2s;
+}
+.carousel-item:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(166,64,33,0.12);
+}
+.carousel-img {
+  width: 100px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: #f5f5f5;
+}
+.carousel-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #a37e4e;
+  margin-bottom: 6px;
+  text-align: center;
+}
+.carousel-desc {
+  font-size: 14px;
+  color: #69491f;
+  text-align: center;
+  min-height: 32px;
+}
+.carousel-item .carousel-title,
+.carousel-item .carousel-desc {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.carousel-item:link,
+.carousel-item:visited,
+.carousel-item:hover,
+.carousel-item:active {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.carousel-item .carousel-title,
+.carousel-item .carousel-desc {
+  text-decoration: none !important;
+  color: inherit !important;
+}

@@ -1,0 +1,390 @@
+.compare-container {
+  padding: 24px;
+  background-color: #F5F3F0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.compare-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.compare-back-btn {
+  background: none;
+  border: none;
+  color: var(--token-text-title, #1F2329);
+  font-family: "PingFang SC";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.compare-back-btn:hover {
+  color: #A64021;
+}
+
+.compare-back-btn::before {
+  content: "←";
+  font-size: 18px;
+}
+
+.compare-header h2 {
+  color: var(--token-text-title, #1F2329);
+  font-family: "PingFang SC";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  margin: 0;
+}
+
+.compare-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.compare-scroll-container {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.compare-grid {
+  display: flex;
+  gap: 24px;
+  padding: 0;
+  min-width: min-content;
+  height: 100%;
+}
+
+
+.compare-item {
+  border-radius: 16px;
+  border: 2px solid var(--Main-Red, #A64021);
+  background: #FFF;
+  box-shadow: 0px 2px 8px 2px rgba(31, 35, 41, 0.02), 0px 2px 4px 0px rgba(31, 35, 41, 0.02), 0px 1px 2px -2px rgba(31, 35, 41, 0.02);
+  display: flex;
+  width: 480px;
+  padding: 28px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 400px;
+  max-width: 800px;
+  resize: horizontal;
+  overflow: hidden;
+  height: 100%;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: grab;
+}
+
+.compare-item:active {
+  cursor: grabbing;
+}
+
+.compare-item.dragging {
+  transform: rotate(5deg);
+  box-shadow: 0px 8px 24px 4px rgba(31, 35, 41, 0.15);
+  z-index: 1000;
+}
+
+.compare-item-drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+  padding: 4px 8px;
+  z-index: 10;
+}
+
+.compare-item-drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.dot-row {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.drag-dots span {
+  width: 2px;
+  height: 2px;
+  background-color: #C0C0C0;
+  border-radius: 50%;
+  display: block;
+}
+
+.compare-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.compare-item-header h3 {
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "Alibaba Sans TC";
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.66px;
+  margin: 0;
+  flex: 1;
+}
+
+.compare-item-meta {
+  color: var(--sds-color-text-default-secondary);
+  font-family: "Alibaba Sans TC";
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.12px;
+  margin-top: 8px;
+}
+
+.compare-item-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.compare-remove-btn {
+  border-radius: 6px;
+  border: 0px solid var(--color-button_light-border-default, rgba(0, 0, 0, 0.00));
+  background: var(--color-button_light-bg-default, rgba(46, 50, 56, 0.05));
+  display: flex;
+  height: var(--height-button_default, 32px);
+  padding: var(--spacing-button_default-paddingTop, 6px) var(--spacing-button_default-paddingRight, 12px) var(--spacing-button_default-paddingTop, 6px) var(--spacing-button_default-paddingLeft, 12px);
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #1C1F23;
+  font-family: "Alibaba Sans TC";
+  font-size: 14px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+
+.compare-remove-btn:hover {
+  background: rgba(46, 50, 56, 0.1);
+}
+
+.compare-item-content {
+  display: flex;
+  padding: 24px;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  align-self: stretch;
+  border-radius: 12px;
+  background: #F7F7F7;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.compare-item-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.compare-item-content::-webkit-scrollbar-track {
+  background: #F0F0F0;
+  border-radius: 3px;
+}
+
+.compare-item-content::-webkit-scrollbar-thumb {
+  background: #C0C0C0;
+  border-radius: 3px;
+}
+
+.compare-item-content::-webkit-scrollbar-thumb:hover {
+  background: #A0A0A0;
+}
+
+.compare-item-content-title {
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "Alibaba Sans TC";
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.compare-item-content-text {
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "Alibaba Sans TC";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 32px;
+  width: 100%;
+}
+
+.compare-item-content-annotation {
+  color: var(--token-text-caption, var(--token-text-caption, #646A73));
+  font-family: "Alibaba Sans TC";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 32px;
+  width: 100%;
+}
+
+.compare-item-full-text .highlight {
+  background-color: #fff2b2;
+  padding: 2px 0;
+  border-radius: 2px;
+  color: #856404;
+  font-weight: 500;
+  box-shadow: 0 0 0 1px rgba(133, 100, 4, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.compare-item-full-text .highlight:hover {
+  background-color: #ffe066;
+}
+
+.text-block {
+  margin-bottom: 1rem;
+}
+
+.text-block.annotation {
+  padding-left: 1.5rem;
+  color: #8b7d6b;
+  font-style: italic;
+  border-left: 2px solid #d4b87a;
+  margin-left: 1rem;
+}
+
+
+
+.compare-read-btn {
+  display: flex;
+  height: var(--height-button_default, 32px);
+  padding: var(--spacing-button_default-paddingTop, 6px) var(--spacing-button_default-paddingRight, 12px) var(--spacing-button_default-paddingTop, 6px) var(--spacing-button_default-paddingLeft, 12px);
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  border: 0px solid var(--color-button_primary-border-default, rgba(0, 0, 0, 0.00));
+  background: var(--Main-Red, #A64021);
+  color: white;
+  font-family: "Alibaba Sans TC";
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.compare-read-btn:hover {
+  background: #8B3518;
+}
+
+.highlight {
+  background-color: #FFE58F;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.compare-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 2rem;
+  color: #8b7d6b;
+  font-size: 1.2rem;
+}
+
+.compare-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: #8b7d6b;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .compare-container {
+    padding: 1rem 1rem 0 1rem;
+  }
+  
+  .compare-scroll-area {
+    margin: 0 -1rem;
+    padding: 0 1rem;
+  }
+  
+  .compare-grid {
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  .compare-item {
+    width: 100% !important;
+    resize: none;
+    height: auto;
+    min-height: 400px;
+  }
+}
+
+/* 完整内容容器样式 */
+.compare-item-full-content {
+  width: 100%;
+  text-align: left;
+}
+
+/* 文本段落基础样式 */
+.compare-item-full-content p {
+  margin-bottom: 1em;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "Alibaba Sans TC";
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* 子标题样式（通过内联样式控制字体大小和粗细） */
+.compare-item-full-content p[style*="font-weight: 600"] {
+  color: var(--text---color-text-0, #1C1F23);
+  font-family: "Alibaba Sans TC";
+}
+
+/* 注疏样式 */
+.compare-item-full-content p[style*="color: rgb(102, 102, 102)"] {
+  color: var(--token-text-caption, #646A73) !important;
+  font-style: italic;
+}
